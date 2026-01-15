@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Servicios profesionales de limpieza, mantenimiento y optimización de equipos informáticos. Mantenimiento preventivo y correctivo.">
+  <title>Limpieza y Mantenimiento Profesional de Equipos | ARAPY SYSTEM</title>
+  
+  <style>
+    /* ========== RESET Y VARIABLES ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --color-primary: #0078ff;
+      --color-secondary: #00c896;
+      --color-dark: #1a1a1a;
+      --color-text: #2c3e50;
+      --color-text-light: #5a6c7d;
+      --color-bg: #ffffff;
+      --color-bg-light: #f8f9fa;
+      --color-border: #e1e8ed;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+      --transition: all 0.3s ease;
+    }
+
+    /* ========== ESTILOS GENERALES ========== */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ========== HEADER / NAVEGACIÓN ========== */
+    header {
+      background: var(--color-bg);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: var(--transition);
+    }
+
+    header.scrolled {
+      box-shadow: var(--shadow-md);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    .logo {
+      font-size: 1.5em;
+      font-weight: 700;
+      color: var(--color-dark);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .logo:hover {
+      color: var(--color-primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--color-text);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--color-primary);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--color-primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* ========== HERO SECTION ========== */
+    .hero {
+      background: linear-gradient(135deg, var(--color-bg-light) 0%, var(--color-bg) 100%);
+      padding: 120px 0 80px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 50%, rgba(0, 120, 255, 0.05) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 3.5em;
+      color: var(--color-dark);
+      margin-bottom: 20px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    .hero .subtitle {
+      font-size: 1.4em;
+      color: var(--color-text-light);
+      margin-bottom: 40px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      animation: fadeInUp 0.8s ease 0.2s backwards;
+    }
+
+    .hero-highlight {
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 16px 40px;
+      background: linear-gradient(135deg, var(--color-primary) 0%, #0056d6 100%);
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1.1em;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      animation: fadeInUp 0.8s ease 0.4s backwards;
+      border: none;
+      cursor: pointer;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* ========== SECCIONES ========== */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5em;
+      color: var(--color-dark);
+      margin-bottom: 15px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-size: 1.2em;
+      color: var(--color-text-light);
+      margin-bottom: 60px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ========== SERVICIOS ========== */
+    .servicios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .servicio-card {
+      background: white;
+      padding: 35px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--color-border);
+      transition: var(--transition);
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .servicio-card.visible {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .servicio-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--color-primary);
+    }
+
+    .servicio-icon {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, var(--color-primary), #0056d6);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2em;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 16px rgba(0, 120, 255, 0.2);
+    }
+
+    .servicio-card h3 {
+      font-size: 1.5em;
+      color: var(--color-dark);
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .servicio-card p {
+      color: var(--color-text-light);
+      line-height: 1.7;
+      margin-bottom: 15px;
+    }
+
+    .servicio-card ul {
+      list-style: none;
+      margin-top: 15px;
+    }
+
+    .servicio-card ul li {
+      color: var(--color-text);
+      padding: 8px 0;
+      padding-left: 25px;
+      position: relative;
+      font-size: 0.95em;
+    }
+
+    .servicio-card ul li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--color-secondary);
+      font-weight: bold;
+    }
+
+    /* ========== IMPORTANCIA ========== */
+    .importancia {
+      background: var(--color-bg-light);
+    }
+
+    .importancia-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .importancia-card {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .importancia-card.visible {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .importancia-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .importancia-icon {
+      font-size: 3em;
+      margin-bottom: 15px;
+    }
+
+    .importancia-card h3 {
+      font-size: 1.3em;
+      color: var(--color-dark);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .importancia-card p {
+      color: var(--color-text-light);
+      font-size: 0.95em;
+      line-height: 1.6;
+    }
+
+    /* ========== RECOMENDACIONES ========== */
+    .recomendaciones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .recomendacion-card {
+      background: linear-gradient(135deg, var(--color-primary), #0056d6);
+      color: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .recomendacion-card.visible {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .recomendacion-card:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .recomendacion-card h3 {
+      font-size: 1.4em;
+      margin-bottom: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .recomendacion-card p {
+      opacity: 0.95;
+      line-height: 1.7;
+    }
+
+    /* ========== CONTACTO ========== */
+    .contacto {
+      background: linear-gradient(135deg, var(--color-bg-light) 0%, white 100%);
+      text-align: center;
+    }
+
+    .contacto-content {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contacto-form {
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      margin-top: 40px;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--color-dark);
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      font-size: 1em;
+      font-family: inherit;
+      transition: var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(0, 120, 255, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-error {
+      color: #e74c3c;
+      font-size: 0.85em;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .form-success {
+      background: #d4edda;
+      color: #155724;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: var(--color-dark);
+      color: white;
+      padding: 40px 0 20px 0;
+      text-align: center;
+    }
+
+    footer p {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.95em;
+    }
+
+    /* ========== ANIMACIONES ========== */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 2.5em;
+      }
+
+      .hero .subtitle {
+        font-size: 1.2em;
+      }
+
+      .section-title {
+        font-size: 2em;
+      }
+
+      .servicios-grid,
+      .importancia-grid,
+      .recomendaciones-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contacto-form {
+        padding: 25px;
+      }
+    }
+
+    /* ========== UTILIDADES ========== */
+    .text-center {
+      text-align: center;
+    }
+
+    .mt-40 {
+      margin-top: 40px;
+    }
+
+    .mb-20 {
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- ========== HEADER ========== -->
+  <header id="header">
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">ARAPY SYSTEM</a>
+        <ul class="nav-links">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#importancia">Importancia</a></li>
+          <li><a href="#recomendaciones">Recomendaciones</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Limpieza y Mantenimiento Profesional</h1>
+        <p class="subtitle">
+          Servicios especializados en <span class="hero-highlight">mantenimiento preventivo</span>, 
+          <span class="hero-highlight">correctivo</span> y <span class="hero-highlight">optimización</span> 
+          de equipos informáticos para máximo rendimiento
+        </p>
+        <a href="#contacto" class="cta-button">Solicitar Diagnóstico Gratuito</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SERVICIOS ========== -->
+  <section id="servicios" class="servicios">
+    <div class="container">
+      <h2 class="section-title">Nuestros Servicios</h2>
+      <p class="section-subtitle">Soluciones completas para mantener tus equipos en óptimas condiciones</p>
+      
+      <div class="servicios-grid">
+        <!-- Servicio 1 -->
+        <div class="servicio-card">
+          <div class="servicio-icon">🧹</div>
+          <h3>Limpieza Profesional</h3>
+          <p>Limpieza completa interna y externa de PC y notebooks para eliminar polvo, suciedad y prevenir sobrecalentamiento.</p>
+          <ul>
+            <li>Limpieza de componentes internos</li>
+            <li>Desinfección de superficies externas</li>
+            <li>Limpieza de ventiladores y disipadores</li>
+            <li>Cambio de pasta térmica</li>
+          </ul>
+        </div>
+
+        <!-- Servicio 2 -->
+        <div class="servicio-card">
+          <div class="servicio-icon">🔧</div>
+          <h3>Mantenimiento Preventivo y Correctivo</h3>
+          <p>Mantenimiento integral para prevenir fallas y corregir problemas existentes, asegurando el funcionamiento óptimo.</p>
+          <ul>
+            <li>Diagnóstico completo del equipo</li>
+            <li>Reparación de componentes defectuosos</li>
+            <li>Actualización de firmware</li>
+            <li>Prevención de fallos futuros</li>
+          </ul>
+        </div>
+
+        <!-- Servicio 3 -->
+        <div class="servicio-card">
+          <div class="servicio-icon">⚡</div>
+          <h3>Optimización de Hardware</h3>
+          <p>Mejora del rendimiento físico mediante actualización y configuración óptima de componentes.</p>
+          <ul>
+            <li>Instalación y upgrade de RAM</li>
+            <li>Migración a SSD</li>
+            <li>Optimización de BIOS/UEFI</li>
+            <li>Mejora del rendimiento general</li>
+          </ul>
+        </div>
+
+        <!-- Servicio 4 -->
+        <div class="servicio-card">
+          <div class="servicio-icon">💻</div>
+          <h3>Optimización de Sistema Operativo</h3>
+          <p>Configuración y optimización de Windows y Linux para mejorar arranque, estabilidad y rendimiento.</p>
+          <ul>
+            <li>Optimización de arranque del sistema</li>
+            <li>Limpieza de procesos innecesarios</li>
+            <li>Configuración para máxima estabilidad</li>
+            <li>Actualizaciones de seguridad</li>
+          </ul>
+        </div>
+
+        <!-- Servicio 5 -->
+        <div class="servicio-card">
+          <div class="servicio-icon">📊</div>
+          <h3>Análisis de Componentes</h3>
+          <p>Evaluación detallada del estado de cada componente para prevenir fallos y planificar actualizaciones.</p>
+          <ul>
+            <li>Análisis de temperatura</li>
+            <li>Estado de discos duros/SSD</li>
+            <li>Vida útil de componentes</li>
+            <li>Reportes detallados</li>
+          </ul>
+        </div>
+
+        <!-- Servicio 6 -->
+        <div class="servicio-card">
+          <div class="servicio-icon">📦</div>
+          <h3>Instalación y Configuración de Software</h3>
+          <p>Instalación profesional de software esencial y herramientas de productividad.</p>
+          <ul>
+            <li>Microsoft Office (todas las versiones)</li>
+            <li>Herramientas de productividad</li>
+            <li>Software técnico y utilitario</li>
+            <li>Configuración optimizada</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== IMPORTANCIA ========== -->
+  <section id="importancia" class="importancia">
+    <div class="container">
+      <h2 class="section-title">¿Por qué es Importante el Mantenimiento?</h2>
+      <p class="section-subtitle">Mantener tus equipos actualizados y en óptimas condiciones es esencial en el mundo digital actual</p>
+      
+      <div class="importancia-grid">
+        <div class="importancia-card">
+          <div class="importancia-icon">🚀</div>
+          <h3>Rendimiento Óptimo</h3>
+          <p>Mantén tus equipos funcionando a la altura de las necesidades actuales con velocidad y eficiencia máximas.</p>
+        </div>
+
+        <div class="importancia-card">
+          <div class="importancia-icon">🛡️</div>
+          <h3>Mayor Seguridad</h3>
+          <p>Protege tu información y sistemas con actualizaciones de seguridad y configuraciones adecuadas.</p>
+        </div>
+
+        <div class="importancia-card">
+          <div class="importancia-icon">📅</div>
+          <h3>Vida Útil Prolongada</h3>
+          <p>Extiende significativamente la vida útil de tus equipos mediante mantenimiento preventivo regular.</p>
+        </div>
+
+        <div class="importancia-card">
+          <div class="importancia-icon">💰</div>
+          <h3>Reducción de Costos</h3>
+          <p>Previene fallas costosas y evita gastos innecesarios en reparaciones de emergencia o reemplazos prematuros.</p>
+        </div>
+
+        <div class="importancia-card">
+          <div class="importancia-icon">⚙️</div>
+          <h3>Prevención de Fallas</h3>
+          <p>Detecta y corrige problemas antes de que se conviertan en fallas críticas que detengan tu trabajo.</p>
+        </div>
+
+        <div class="importancia-card">
+          <div class="importancia-icon">📈</div>
+          <h3>Productividad Aumentada</h3>
+          <p>Trabaja sin interrupciones ni ralentizaciones con equipos optimizados y en perfecto estado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== RECOMENDACIONES ========== -->
+  <section id="recomendaciones" class="recomendaciones">
+    <div class="container">
+      <h2 class="section-title">Recomendaciones y Buenas Prácticas</h2>
+      <p class="section-subtitle">Consejos prácticos para mantener tus equipos en perfecto estado</p>
+      
+      <div class="recomendaciones-grid">
+        <div class="recomendacion-card">
+          <h3>🧹 Limpieza Periódica</h3>
+          <p>Realiza limpieza externa semanalmente y limpieza interna cada 6 meses. Mantén el área de trabajo libre de polvo y partículas.</p>
+        </div>
+
+        <div class="recomendacion-card">
+          <h3>🔄 Actualizaciones del Sistema</h3>
+          <p>Mantén el sistema operativo y todo el software actualizado. Instala parches de seguridad tan pronto estén disponibles.</p>
+        </div>
+
+        <div class="recomendacion-card">
+          <h3>🌡️ Control de Temperatura</h3>
+          <p>Asegura ventilación adecuada. Evita bloquear las rejillas de ventilación. Monitorea las temperaturas regularmente.</p>
+        </div>
+
+        <div class="recomendacion-card">
+          <h3>⚡ Uso Correcto de Energía</h3>
+          <p>Utiliza reguladores de voltaje o UPS. Realiza apagados correctos del sistema. Evita desconexiones bruscas.</p>
+        </div>
+
+        <div class="recomendacion-card">
+          <h3>💾 Respaldo de Datos</h3>
+          <p>Realiza copias de seguridad periódicas. Utiliza almacenamiento en la nube o discos externos. Verifica la integridad de los respaldos.</p>
+        </div>
+
+        <div class="recomendacion-card">
+          <h3>🔒 Seguridad Digital</h3>
+          <p>Instala y actualiza antivirus. Evita software pirata. Usa contraseñas seguras y autenticación de dos factores.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACTO ========== -->
+  <section id="contacto" class="contacto">
+    <div class="container">
+      <h2 class="section-title">¿Necesitas un Diagnóstico?</h2>
+      <p class="section-subtitle">Solicita una evaluación gratuita de tus equipos o un presupuesto sin compromiso</p>
+      
+      <div class="contacto-content">
+        <div class="contacto-form">
+          <div class="form-success" id="formSuccess">
+            ¡Mensaje enviado correctamente! Nos pondremos en contacto contigo pronto.
+          </div>
+          
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="nombre">Nombre completo *</label>
+              <input type="text" id="nombre" name="nombre" required>
+              <span class="form-error" id="errorNombre">Por favor ingresa tu nombre</span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Correo electrónico *</label>
+              <input type="email" id="email" name="email" required>
+              <span class="form-error" id="errorEmail">Por favor ingresa un correo válido</span>
+            </div>
+
+            <div class="form-group">
+              <label for="telefono">Teléfono *</label>
+              <input type="tel" id="telefono" name="telefono" required>
+              <span class="form-error" id="errorTelefono">Por favor ingresa tu teléfono</span>
+            </div>
+
+            <div class="form-group">
+              <label for="mensaje">¿Qué servicio necesitas? *</label>
+              <textarea id="mensaje" name="mensaje" required></textarea>
+              <span class="form-error" id="errorMensaje">Por favor describe el servicio que necesitas</span>
+            </div>
+
+            <button type="submit" class="cta-button">Enviar Solicitud</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="container">
+      <p>© 2025 ARAPY SYSTEM - Servicios Profesionales de Mantenimiento Informático</p>
+      <p style="margin-top: 10px;">Paraguay | Tecnología en buenas manos ⚡💻</p>
+    </div>
+  </footer>
+
+  <!-- ========== JAVASCRIPT ========== -->
+  <script>
+    // ========== SCROLL ANIMATIONS ==========
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    // Observar todas las tarjetas
+    document.querySelectorAll('.servicio-card, .importancia-card, .recomendacion-card').forEach(card => {
+      observer.observe(card);
+    });
+
+    // ========== HEADER SCROLL EFFECT ==========
+    const header = document.getElementById('header');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      
+      if (currentScroll > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+      
+      lastScroll = currentScroll;
+    });
+
+    // ========== FORM VALIDATION ==========
+    const form = document.getElementById('contactForm');
+    const formSuccess = document.getElementById('formSuccess');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      // Obtener valores
+      const nombre = document.getElementById('nombre').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const telefono = document.getElementById('telefono').value.trim();
+      const mensaje = document.getElementById('mensaje').value.trim();
+      
+      // Reset errores
+      document.querySelectorAll('.form-error').forEach(error => {
+        error.style.display = 'none';
+      });
+      
+      let isValid = true;
+      
+      // Validar nombre
+      if (nombre.length < 3) {
+        document.getElementById('errorNombre').style.display = 'block';
+        isValid = false;
+      }
+      
+      // Validar email
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        document.getElementById('errorEmail').style.display = 'block';
+        isValid = false;
+      }
+      
+      // Validar teléfono
+      if (telefono.length < 7) {
+        document.getElementById('errorTelefono').style.display = 'block';
+        isValid = false;
+      }
+      
+      // Validar mensaje
+      if (mensaje.length < 10) {
+        document.getElementById('errorMensaje').style.display = 'block';
+        isValid = false;
+      }
+      
+      // Si todo es válido
+      if (isValid) {
+        // Mostrar mensaje de éxito
+        formSuccess.style.display = 'block';
+        
+        // Limpiar formulario
+        form.reset();
+        
+        // Ocultar mensaje después de 5 segundos
+        setTimeout(() => {
+          formSuccess.style.display = 'none';
+        }, 5000);
+        
+        // Aquí puedes agregar el código para enviar el formulario a un servidor
+        console.log('Formulario válido:', { nombre, email, telefono, mensaje });
+      }
+    });
+
+    // ========== SMOOTH SCROLL ==========
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          const headerHeight = header.offsetHeight;
+          const targetPosition = target.offsetTop - headerHeight;
+          
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // ========== ANIMACIÓN INICIAL DEL HERO ==========
+    window.addEventListener('load', () => {
+      document.querySelector('.hero-content').style.opacity = '1';
+    });
+
+    // ========== HOVER EFFECTS EN BOTONES ==========
+    document.querySelectorAll('.cta-button').forEach(button => {
+      button.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-3px) scale(1.02)';
+      });
+      
+      button.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0) scale(1)';
+      });
+    });
+  </script>
+
+</body>
+</html>

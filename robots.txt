@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arapysystem.com/sitemap.xml

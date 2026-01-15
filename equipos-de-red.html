@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Servicios profesionales de instalación y configuración de equipos de red, cámaras de seguridad, telefonía IP y sistemas de comunicación.">
+  <title>Instalación y Configuración de Redes | ARAPY SYSTEM</title>
+  
+  <style>
+    /* ========== RESET Y VARIABLES ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --color-primary: #0078ff;
+      --color-secondary: #00c896;
+      --color-accent: #00d4ff;
+      --color-dark: #1a1a1a;
+      --color-text: #2c3e50;
+      --color-text-light: #5a6c7d;
+      --color-bg: #ffffff;
+      --color-bg-light: #f8f9fa;
+      --color-bg-section: #fafbfc;
+      --color-border: #e1e8ed;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+      --shadow-hover: 0 12px 40px rgba(0, 120, 255, 0.15);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-fast: all 0.2s ease;
+    }
+
+    /* ========== ESTILOS GENERALES ========== */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ========== HEADER ========== */
+    header {
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: var(--transition);
+    }
+
+    header.scrolled {
+      box-shadow: var(--shadow-md);
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    .logo {
+      font-size: 1.5em;
+      font-weight: 700;
+      color: var(--color-dark);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: var(--transition);
+    }
+
+    .logo:hover {
+      color: var(--color-primary);
+      transform: translateX(3px);
+    }
+
+    .logo::before {
+      content: '📡';
+      font-size: 1.2em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--color-text);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95em;
+      transition: var(--transition);
+      position: relative;
+      padding: 5px 0;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--color-primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      background: linear-gradient(135deg, var(--color-bg-light) 0%, var(--color-bg) 100%);
+      padding: 120px 0 80px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(0, 120, 255, 0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: float 20s ease-in-out infinite;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(0, 212, 255, 0.06) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: float 15s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(30px, -30px) scale(1.1); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 3.5em;
+      color: var(--color-dark);
+      margin-bottom: 20px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    .hero .subtitle {
+      font-size: 1.4em;
+      color: var(--color-text-light);
+      margin-bottom: 15px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      animation: fadeInUp 0.8s ease 0.2s backwards;
+    }
+
+    .hero .highlight {
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+
+    .hero-features {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 30px 0 40px 0;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.8s ease 0.3s backwards;
+    }
+
+    .hero-feature {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--color-text);
+      font-size: 0.95em;
+    }
+
+    .hero-feature::before {
+      content: '✓';
+      color: var(--color-secondary);
+      font-weight: bold;
+      font-size: 1.2em;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 16px 40px;
+      background: linear-gradient(135deg, var(--color-primary) 0%, #0056d6 100%);
+      color: white;
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1.1em;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      animation: fadeInUp 0.8s ease 0.4s backwards;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .cta-button:hover::before {
+      left: 100%;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* ========== SECCIONES ========== */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-alt {
+      background: var(--color-bg-section);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5em;
+      color: var(--color-dark);
+      margin-bottom: 15px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      position: relative;
+      display: inline-block;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+      border-radius: 2px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-size: 1.2em;
+      color: var(--color-text-light);
+      margin-bottom: 60px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ========== GRID DE SERVICIOS ========== */
+    .servicios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .servicio-card {
+      background: white;
+      padding: 35px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--color-border);
+      transition: var(--transition);
+      opacity: 0;
+      transform: translateY(30px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .servicio-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+      transform: scaleX(0);
+      transition: var(--transition);
+    }
+
+    .servicio-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .servicio-card.visible {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .servicio-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--color-primary);
+    }
+
+    .servicio-icon {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, var(--color-primary), #0056d6);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2em;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 16px rgba(0, 120, 255, 0.2);
+      transition: var(--transition);
+    }
+
+    .servicio-card:hover .servicio-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .servicio-card h3 {
+      font-size: 1.4em;
+      color: var(--color-dark);
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .servicio-card p {
+      color: var(--color-text-light);
+      line-height: 1.7;
+      margin-bottom: 15px;
+    }
+
+    .servicio-card ul {
+      list-style: none;
+      margin-top: 15px;
+    }
+
+    .servicio-card ul li {
+      color: var(--color-text);
+      padding: 8px 0;
+      padding-left: 25px;
+      position: relative;
+      font-size: 0.95em;
+    }
+
+    .servicio-card ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--color-secondary);
+      font-weight: bold;
+    }
+
+    /* ========== SOLUCIONES ========== */
+    .soluciones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .solucion-card {
+      background: linear-gradient(135deg, var(--color-primary), #0056d6);
+      color: white;
+      padding: 35px 30px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      opacity: 0;
+      transform: translateY(30px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .solucion-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .solucion-card.visible {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .solucion-card:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .solucion-card h3 {
+      font-size: 1.4em;
+      margin-bottom: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .solucion-card h3::before {
+      content: '⚡';
+      font-size: 1.2em;
+    }
+
+    .solucion-card p {
+      opacity: 0.95;
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ========== BENEFICIOS ========== */
+    .beneficios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .beneficio-card {
+      background: white;
+      padding: 35px 30px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--color-border);
+      transition: var(--transition);
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .beneficio-card.visible {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .beneficio-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--color-primary);
+    }
+
+    .beneficio-icon {
+      font-size: 3em;
+      margin-bottom: 15px;
+      display: inline-block;
+      transition: var(--transition);
+    }
+
+    .beneficio-card:hover .beneficio-icon {
+      transform: scale(1.2);
+    }
+
+    .beneficio-card h3 {
+      font-size: 1.3em;
+      color: var(--color-dark);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .beneficio-card p {
+      color: var(--color-text-light);
+      font-size: 0.95em;
+      line-height: 1.6;
+    }
+
+    /* ========== RECOMENDACIONES ========== */
+    .recomendaciones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .recomendacion-card {
+      background: var(--color-bg-light);
+      padding: 30px;
+      border-radius: 12px;
+      border-left: 4px solid var(--color-primary);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .recomendacion-card.visible {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .recomendacion-card:hover {
+      transform: translateX(5px);
+      box-shadow: var(--shadow-md);
+      border-left-color: var(--color-secondary);
+    }
+
+    .recomendacion-card h3 {
+      font-size: 1.3em;
+      color: var(--color-dark);
+      margin-bottom: 10px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .recomendacion-card p {
+      color: var(--color-text);
+      line-height: 1.7;
+    }
+
+    /* ========== CONTACTO ========== */
+    .contacto {
+      background: linear-gradient(135deg, var(--color-bg-light) 0%, white 100%);
+      text-align: center;
+    }
+
+    .contacto-content {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contacto-form {
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      margin-top: 40px;
+      border: 1px solid var(--color-border);
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--color-dark);
+      font-weight: 500;
+      font-size: 0.95em;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      font-size: 1em;
+      font-family: inherit;
+      transition: var(--transition);
+      background: var(--color-bg);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(0, 120, 255, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-error {
+      color: #e74c3c;
+      font-size: 0.85em;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .form-success {
+      background: linear-gradient(135deg, #d4edda, #c3e6cb);
+      color: #155724;
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: none;
+      font-weight: 500;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: var(--color-dark);
+      color: white;
+      padding: 40px 0 20px 0;
+      text-align: center;
+    }
+
+    footer p {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.95em;
+      line-height: 1.6;
+    }
+
+    /* ========== ANIMACIONES ========== */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 2.5em;
+      }
+
+      .hero .subtitle {
+        font-size: 1.2em;
+      }
+
+      .hero-features {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .section-title {
+        font-size: 2em;
+      }
+
+      .servicios-grid,
+      .soluciones-grid,
+      .beneficios-grid,
+      .recomendaciones-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contacto-form {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- ========== HEADER ========== -->
+  <header id="header">
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">ARAPY SYSTEM</a>
+        <ul class="nav-links">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#soluciones">Soluciones</a></li>
+          <li><a href="#beneficios">Beneficios</a></li>
+          <li><a href="#recomendaciones">Recomendaciones</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Instalación y Configuración de Redes</h1>
+        <p class="subtitle">
+          Servicios profesionales de <span class="highlight">instalación</span>, 
+          <span class="highlight">configuración</span> y <span class="highlight">optimización</span> 
+          de equipos de red y sistemas de comunicación
+        </p>
+        
+        <div class="hero-features">
+          <div class="hero-feature">Redes Cableadas e Inalámbricas</div>
+          <div class="hero-feature">Cámaras de Seguridad</div>
+          <div class="hero-feature">Telefonía IP</div>
+        </div>
+        
+        <a href="#contacto" class="cta-button">Solicitar Diagnóstico Gratuito</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SERVICIOS DE RED ========== -->
+  <section id="servicios" class="servicios">
+    <div class="container">
+      <h2 class="section-title">Servicios de Red</h2>
+      <p class="section-subtitle">Instalación y configuración profesional de infraestructura de red y sistemas de comunicación</p>
+      
+      <div class="servicios-grid">
+        <!-- Servicio 1 -->
+        <div class="servicio-card">
+          <div class="servicio-icon">🔌</div>
+          <h3>Routers y Switches</h3>
+          <p>Instalación y configuración profesional de equipos de red empresariales y domésticos.</p>
+          <ul>
+            <li>Instalación física y conexión</li>
+            <li>Configuración de parámetros de red</li>
+            <li>Optimización de rendimiento</li>
+            <li>Seguridad y acceso</li>
+          </ul>
+        </div>
+
+        <!-- Servicio 2 -->
+        <div class="servicio-card">
+          <div class="servicio-icon">📡</div>
+          <h3>Redes Cableadas e Inalámbricas</h3>
+          <p>Diseño e implementación de redes LAN y WiFi con cobertura óptima y estabilidad garantizada.</p>
+          <ul>
+            <li>Cableado estructurado Cat5e/Cat6</li>
+            <li>Configuración de puntos de acceso WiFi</li>
+            <li>Optimización de cobertura inalámbrica</li>
+            <li>Configuración de canales y frecuencias</li>
+          </ul>
+        </div>
+
+        <!-- Servicio 3 -->
+        <div class="servicio-card">
+          <div class="servicio-icon">🖨️</div>
+          <h3>Impresoras en Red</h3>
+          <p>Configuración de impresoras en red para compartir recursos eficientemente.</p>
+          <ul>
+            <li>Instalación de impresoras de red</li>
+            <li>Configuración de drivers</li>
+            <li>Compartir impresoras en red local</li>
+            <li>Resolución de problemas de conectividad</li>
+          </ul>
+        </div>
+
+        <!-- Servicio 4 -->
+        <div class="servicio-card">
+          <div class="servicio-icon">📹</div>
+          <h3>Cámaras Analógicas (CCTV)</h3>
+          <p>Instalación de sistemas de video vigilancia analógicos con DVR.</p>
+          <ul>
+            <li>Instalación de cámaras analógicas</li>
+            <li>Configuración de DVR</li>
+            <li>Cableado coaxial</li>
+            <li>Visualización remota</li>
+          </ul>
+        </div>
+
+        <!-- Servicio 5 -->
+        <div class="servicio-card">
+          <div class="servicio-icon">📷</div>
+          <h3>Cámaras WiFi</h3>
+          <p>Instalación de cámaras inalámbricas para monitoreo flexible y sin cables.</p>
+          <ul>
+            <li>Instalación de cámaras WiFi</li>
+            <li>Configuración en red inalámbrica</li>
+            <li>Aplicaciones móviles</li>
+            <li>Almacenamiento en nube</li>
+          </ul>
+        </div>
+
+        <!-- Servicio 6 -->
+        <div class="servicio-card">
+          <div class="servicio-icon">🎥</div>
+          <h3>Cámaras IP (NVR/DVR)</h3>
+          <p>Sistemas de video vigilancia IP de alta definición con grabación digital.</p>
+          <ul>
+            <li>Instalación de cámaras IP</li>
+            <li>Configuración de NVR/DVR</li>
+            <li>Cableado de red estructurado</li>
+            <li>Acceso remoto seguro</li>
+          </ul>
+        </div>
+
+        <!-- Servicio 7 -->
+        <div class="servicio-card">
+          <div class="servicio-icon">☎️</div>
+          <h3>Telefonía IP (VoIP)</h3>
+          <p>Implementación de sistemas de comunicación modernos basados en protocolos IP.</p>
+          <ul>
+            <li>Instalación de centralitas IP</li>
+            <li>Configuración de teléfonos IP</li>
+            <li>Extensiones y rutas</li>
+            <li>Integración con red de datos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SOLUCIONES PROFESIONALES ========== -->
+  <section id="soluciones" class="soluciones section-alt">
+    <div class="container">
+      <h2 class="section-title">Soluciones Profesionales</h2>
+      <p class="section-subtitle">Implementamos redes seguras, estables y preparadas para el crecimiento de tu negocio</p>
+      
+      <div class="soluciones-grid">
+        <div class="solucion-card">
+          <h3>Redes Seguras y Estables</h3>
+          <p>Diseñamos e implementamos redes robustas con configuraciones óptimas para garantizar estabilidad, seguridad y escalabilidad a largo plazo.</p>
+        </div>
+
+        <div class="solucion-card">
+          <h3>Segmentación de Red (VLAN)</h3>
+          <p>Implementamos segmentación básica de red para mejorar seguridad, rendimiento y organización lógica de tu infraestructura.</p>
+        </div>
+
+        <div class="solucion-card">
+          <h3>Optimización WiFi</h3>
+          <p>Maximizamos la cobertura inalámbrica mediante análisis de sitio, selección óptima de canales y ubicación estratégica de puntos de acceso.</p>
+        </div>
+
+        <div class="solucion-card">
+          <h3>Seguridad de Red</h3>
+          <p>Implementamos medidas de seguridad básicas: contraseñas robustas, control de acceso, actualización de firmware y configuración de firewall.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BENEFICIOS ========== -->
+  <section id="beneficios" class="beneficios">
+    <div class="container">
+      <h2 class="section-title">¿Por qué una Red bien Configurada?</h2>
+      <p class="section-subtitle">La importancia de una infraestructura de red correctamente implementada</p>
+      
+      <div class="beneficios-grid">
+        <div class="beneficio-card">
+          <div class="beneficio-icon">🚀</div>
+          <h3>Rendimiento Mejorado</h3>
+          <p>Una red bien configurada garantiza velocidades óptimas, baja latencia y máximo aprovechamiento del ancho de banda disponible.</p>
+        </div>
+
+        <div class="beneficio-card">
+          <div class="beneficio-icon">⚡</div>
+          <h3>Mayor Estabilidad</h3>
+          <p>Reduce significativamente las desconexiones, caídas de red y problemas de conectividad que afectan la productividad.</p>
+        </div>
+
+        <div class="beneficio-card">
+          <div class="beneficio-icon">🛡️</div>
+          <h3>Seguridad Reforzada</h3>
+          <p>Protege tu información y dispositivos mediante configuraciones de seguridad adecuadas y segmentación de red.</p>
+        </div>
+
+        <div class="beneficio-card">
+          <div class="beneficio-icon">📈</div>
+          <h3>Escalabilidad</h3>
+          <p>Facilita el crecimiento futuro con una infraestructura preparada para agregar nuevos dispositivos y servicios sin complicaciones.</p>
+        </div>
+
+        <div class="beneficio-card">
+          <div class="beneficio-icon">💰</div>
+          <h3>Reducción de Costos</h3>
+          <p>Previene problemas costosos y tiempo perdido en resolución de fallas mediante una configuración correcta desde el inicio.</p>
+        </div>
+
+        <div class="beneficio-card">
+          <div class="beneficio-icon">🎯</div>
+          <h3>Optimización de Recursos</h3>
+          <p>Aprovecha al máximo tu inversión en equipos y servicios con configuraciones optimizadas para tu entorno específico.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== RECOMENDACIONES ========== -->
+  <section id="recomendaciones" class="recomendaciones section-alt">
+    <div class="container">
+      <h2 class="section-title">Buenas Prácticas y Recomendaciones</h2>
+      <p class="section-subtitle">Consejos profesionales para mantener tu red en óptimas condiciones</p>
+      
+      <div class="recomendaciones-grid">
+        <div class="recomendacion-card">
+          <h3>📍 Ubicación Estratégica</h3>
+          <p>Coloca routers y puntos de acceso en ubicaciones centrales, elevadas y libres de obstáculos. Evita lugares cerrados, cerca de metales o fuentes de interferencia electromagnética.</p>
+        </div>
+
+        <div class="recomendacion-card">
+          <h3>🔌 Cableado Adecuado</h3>
+          <p>Utiliza cables de red certificados (Cat5e o Cat6) para garantizar velocidades óptimas. Mantén cables de red alejados de fuentes eléctricas para evitar interferencias.</p>
+        </div>
+
+        <div class="recomendacion-card">
+          <h3>🔄 Actualización de Firmware</h3>
+          <p>Mantén el firmware de routers, switches y cámaras actualizado. Las actualizaciones incluyen mejoras de seguridad, rendimiento y nuevas funcionalidades.</p>
+        </div>
+
+        <div class="recomendacion-card">
+          <h3>🔒 Seguridad de Accesos</h3>
+          <p>Usa contraseñas robustas y únicas para WiFi y paneles de administración. Cambia las credenciales por defecto inmediatamente después de la instalación.</p>
+        </div>
+
+        <div class="recomendacion-card">
+          <h3>🛡️ Protección de Dispositivos</h3>
+          <p>Implementa redes de invitados separadas. Deshabilita servicios innecesarios como WPS, administración remota si no se usa, y UPnP en redes empresariales.</p>
+        </div>
+
+        <div class="recomendacion-card">
+          <h3>📊 Monitoreo Regular</h3>
+          <p>Revisa periódicamente el rendimiento de la red, dispositivos conectados y registros de actividad. Detecta anomalías tempranamente.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACTO ========== -->
+  <section id="contacto" class="contacto">
+    <div class="container">
+      <h2 class="section-title">¿Necesitas Instalar o Mejorar tu Red?</h2>
+      <p class="section-subtitle">Solicita un diagnóstico gratuito, instalación profesional o presupuesto sin compromiso</p>
+      
+      <div class="contacto-content">
+        <div class="contacto-form">
+          <div class="form-success" id="formSuccess">
+            ✓ ¡Solicitud enviada correctamente! Nos pondremos en contacto contigo pronto.
+          </div>
+          
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="nombre">Nombre completo *</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+              <span class="form-error" id="errorNombre">Por favor ingresa tu nombre</span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Correo electrónico *</label>
+              <input type="email" id="email" name="email" placeholder="tu@correo.com" required>
+              <span class="form-error" id="errorEmail">Por favor ingresa un correo válido</span>
+            </div>
+
+            <div class="form-group">
+              <label for="telefono">Teléfono *</label>
+              <input type="tel" id="telefono" name="telefono" placeholder="(0983) 123-456" required>
+              <span class="form-error" id="errorTelefono">Por favor ingresa tu teléfono</span>
+            </div>
+
+            <div class="form-group">
+              <label for="servicio">Servicio de interés *</label>
+              <select id="servicio" name="servicio" required>
+                <option value="">Selecciona un servicio...</option>
+                <option value="routers">Instalación de Routers/Switches</option>
+                <option value="wifi">Configuración de Red WiFi</option>
+                <option value="camaras">Instalación de Cámaras</option>
+                <option value="voip">Telefonía IP</option>
+                <option value="diagnostico">Diagnóstico de Red</option>
+                <option value="otro">Otro servicio</option>
+              </select>
+              <span class="form-error" id="errorServicio">Por favor selecciona un servicio</span>
+            </div>
+
+            <div class="form-group">
+              <label for="mensaje">Describe tu necesidad *</label>
+              <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos qué necesitas..." required></textarea>
+              <span class="form-error" id="errorMensaje">Por favor describe tu necesidad</span>
+            </div>
+
+            <button type="submit" class="cta-button">Enviar Solicitud</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="container">
+      <p>© 2025 ARAPY SYSTEM - Servicios Profesionales de Instalación y Configuración de Redes</p>
+      <p style="margin-top: 10px;">Redes · Cámaras · Telefonía IP · Paraguay 📡</p>
+    </div>
+  </footer>
+
+  <!-- ========== JAVASCRIPT ========== -->
+  <script>
+    // ========== OBSERVER PARA ANIMACIONES AL SCROLL ==========
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    // Observar todas las tarjetas
+    document.querySelectorAll('.servicio-card, .solucion-card, .beneficio-card, .recomendacion-card').forEach(card => {
+      observer.observe(card);
+    });
+
+    // ========== EFECTO HEADER AL SCROLL ==========
+    const header = document.getElementById('header');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      
+      if (currentScroll > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+      
+      lastScroll = currentScroll;
+    });
+
+    // ========== VALIDACIÓN DE FORMULARIO ==========
+    const form = document.getElementById('contactForm');
+    const formSuccess = document.getElementById('formSuccess');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      // Obtener valores
+      const nombre = document.getElementById('nombre').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const telefono = document.getElementById('telefono').value.trim();
+      const servicio = document.getElementById('servicio').value;
+      const mensaje = document.getElementById('mensaje').value.trim();
+      
+      // Reset errores
+      document.querySelectorAll('.form-error').forEach(error => {
+        error.style.display = 'none';
+      });
+      
+      let isValid = true;
+      
+      // Validar nombre (mínimo 3 caracteres)
+      if (nombre.length < 3) {
+        document.getElementById('errorNombre').style.display = 'block';
+        isValid = false;
+      }
+      
+      // Validar email con regex
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        document.getElementById('errorEmail').style.display = 'block';
+        isValid = false;
+      }
+      
+      // Validar teléfono (mínimo 7 dígitos)
+      if (telefono.length < 7) {
+        document.getElementById('errorTelefono').style.display = 'block';
+        isValid = false;
+      }
+      
+      // Validar servicio seleccionado
+      if (servicio === '') {
+        document.getElementById('errorServicio').style.display = 'block';
+        isValid = false;
+      }
+      
+      // Validar mensaje (mínimo 10 caracteres)
+      if (mensaje.length < 10) {
+        document.getElementById('errorMensaje').style.display = 'block';
+        isValid = false;
+      }
+      
+      // Si todo es válido
+      if (isValid) {
+        // Mostrar mensaje de éxito con animación
+        formSuccess.style.display = 'block';
+        formSuccess.style.animation = 'fadeIn 0.5s ease';
+        
+        // Limpiar formulario
+        form.reset();
+        
+        // Scroll al mensaje de éxito
+        formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        
+        // Ocultar mensaje después de 6 segundos
+        setTimeout(() => {
+          formSuccess.style.animation = 'fadeOut 0.5s ease';
+          setTimeout(() => {
+            formSuccess.style.display = 'none';
+          }, 500);
+        }, 6000);
+        
+        // Aquí se puede integrar con backend
+        console.log('Formulario enviado:', { nombre, email, telefono, servicio, mensaje });
+      } else {
+        // Scroll al primer error
+        const firstError = document.querySelector('.form-error[style*="block"]');
+        if (firstError) {
+          firstError.parentElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    });
+
+    // ========== SMOOTH SCROLL PARA NAVEGACIÓN ==========
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          const headerHeight = header.offsetHeight;
+          const targetPosition = target.offsetTop - headerHeight - 20;
+          
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // ========== ANIMACIÓN INICIAL ==========
+    window.addEventListener('load', () => {
+      document.querySelector('.hero-content').style.animation = 'fadeIn 1s ease';
+    });
+
+    // ========== EFECTOS HOVER MEJORADOS EN BOTONES ==========
+    document.querySelectorAll('.cta-button').forEach(button => {
+      button.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-3px) scale(1.02)';
+      });
+      
+      button.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0) scale(1)';
+      });
+      
+      button.addEventListener('mousedown', function() {
+        this.style.transform = 'translateY(-1px) scale(0.98)';
+      });
+      
+      button.addEventListener('mouseup', function() {
+        this.style.transform = 'translateY(-3px) scale(1.02)';
+      });
+    });
+
+    // ========== ANIMACIÓN FADEOUT PARA MENSAJES ==========
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes fadeOut {
+        from { opacity: 1; transform: translateY(0); }
+        to { opacity: 0; transform: translateY(-10px); }
+      }
+    `;
+    document.head.appendChild(style);
+
+    // ========== CONTADOR DE CARACTERES (OPCIONAL) ==========
+    const mensajeField = document.getElementById('mensaje');
+    mensajeField.addEventListener('input', function() {
+      const count = this.value.length;
+      if (count > 0 && count < 10) {
+        document.getElementById('errorMensaje').textContent = `Faltan ${10 - count} caracteres`;
+        document.getElementById('errorMensaje').style.display = 'block';
+        document.getElementById('errorMensaje').style.color = '#ff9800';
+      } else if (count >= 10) {
+        document.getElementById('errorMensaje').style.display = 'none';
+      }
+    });
+  </script>
+
+</body>
+</html>
